@@ -182,7 +182,18 @@ export const teams = [
     { name: 'Navya Prajith', role: 'B.Tech CSE · 2nd yr' },
     { name: 'Malavika S Menon', role: 'B.Tech AIML · 2nd yr' },
   ] },
-  { id: 'chinmaya-asv', name: 'Chinmaya ASV', kind: 'Autonomous Surface Vehicle team', blurb: '', members: [] },
+  { id: 'chinmaya-asv', name: 'Chinmaya ASV', kind: 'Autonomous Surface Vehicle team', blurb: '', members: [
+    { name: 'Akhilesh C Biju', role: 'B.Tech ECE · 3rd yr', lead: true },
+    { name: 'MV Neelakantan', role: 'B.Tech ECE · 3rd yr' },
+    { name: 'Srihari Krishnakumar', role: 'B.Tech CSE · 3rd yr' },
+    { name: 'Adithyadev Saji', role: 'B.Tech CSE · 3rd yr' },
+    { name: 'Aparna Tejas', role: 'B.Tech CSE · 3rd yr' },
+    { name: 'PN Vishnu Narayanan', role: 'B.Tech CSE · 3rd yr' },
+    { name: 'Sachin R', role: 'B.Tech Data Science · 3rd yr' },
+    { name: 'Abhinav Biju', role: 'B.Tech CSE · 2nd yr' },
+    { name: 'Gayatri Rajeev', role: 'B.Tech CSE · 3rd yr' },
+    { name: 'Adithyan MS', role: 'B.Tech Cyber · 3rd yr' },
+  ] },
 ]
 
 export const people = [
@@ -211,16 +222,6 @@ export const partners = [
   { name: 'SGSCT', full: 'Shree Govindram Seksaria Charity Trust', role: 'IBIC support' },
 ]
 
-export const outreach = {
-  courses: ['Applications of AI in Marine Ecosystems', 'Marine Data Analytics', 'Ocean Robotics'],
-  training: [
-    'Workshops in underwater robotics, marine image AI and sensor integration',
-    'Internships, capstone and final-year projects',
-    'Guidance in field sampling, data analysis and scientific writing',
-  ],
-  chapter: 'The IEEE Oceanic Engineering Society Student Branch Chapter connects CVV students with the ocean engineering community through talks, competitions and events.',
-  events: '35+ events, including talks and workshops with scientists from NCPOR, NPOL, NIO and industry.',
-}
 
 export const news = [
   { date: 'Oct 2026', title: 'Student vehicles shortlisted by NIOT', text: 'Dhruva and Pragna among 35 teams nationwide for the NIOT SAVe 2.0 (2027) vehicle demonstration round.' },

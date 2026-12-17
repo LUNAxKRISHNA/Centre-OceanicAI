@@ -74,12 +74,10 @@ _(5.3 content now lives inside the Research & Projects pill, shown first.)_
 - **Dr. M. Syed Marjuk** — Senior Research Fellow; marine biologist (remote sensing, plankton, AI); PhD Bharathidasan University (ISRO-SAC funded).
 - Photo + 3–4 line bio each.
 - Head & fellow cards: editorial split — tall portrait left, gold rule, name in large Outfit, Resume (PDF in `public/resumes/`) + LinkedIn buttons. Every person incl. students may have a LinkedIn link.
-- Order: Head (featured, large photo) → Research fellows → Student teams (stacked, full width): **Chinmaya AUV** (12 members, lead Krishna K), then **Chinmaya ASV** (member names/roles/photos to be added by owner).
+- Order: Head (featured, large photo) → Research fellows → Student teams (stacked, full width): **Chinmaya AUV** (12 members, lead Krishna K), then **Chinmaya ASV** (10 members, lead Akhilesh C Biju).
 
 ### 5.6 Collaborations & Outreach
 - Partner grid (9): NCPOR · ZSI · NPOL · NIO · NIOT · ANRF · IEEE OES · JAIN University · Shree Govindram Seksaria Charity Trust.
-- Courses: AI in Marine Ecosystems, Marine Data Analytics, Ocean Robotics (B.Tech).
-- Workshops, internships, capstones; IEEE OES Student Branch Chapter; 35+ events.
 
 ### 5.7 Gallery
 - Responsive masonry/grid of photos, filterable by category chips: **All · Vehicles · Field Work · Events · Awards · Lab · Platforms**.

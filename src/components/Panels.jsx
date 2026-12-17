@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   about, research, projects, vehicles, competitions, publications,
-  people, teams, partners, outreach, news, joinUs, contact,
+  people, teams, partners, news, joinUs, contact,
 } from '../data/content'
 import { Reveal, Stagger, Item, Counter, Img, anyExt, asset, SectionHead } from './ui'
 import { Icon } from './icons'
@@ -443,10 +443,11 @@ function PartnerCard({ p }) {
   const slug = p.name.toLowerCase().replace(/\s+/g, '-')
   return (
     <div className="card partner">
-      {logo && <img src={`${import.meta.env.BASE_URL}images/partners/${slug}.png`} alt="" onError={() => setLogo(false)} />}
+      {logo
+        ? <img src={`${import.meta.env.BASE_URL}images/partners/${slug}.png`} alt={`${p.name} logo`} onError={() => setLogo(false)} />
+        : <span className="partner-mono" aria-hidden="true">{p.name.slice(0, 4)}</span>}
       <b>{p.name}</b>
       <small>{p.full}</small>
-      <small style={{ color: 'var(--teal)' }}>{p.role}</small>
     </div>
   )
 }
@@ -462,25 +463,6 @@ export function Collaborations() {
             {loop.map((p, i) => <PartnerCard key={i} p={p} />)}
           </div>
         </Reveal>
-      </section>
-
-      <section className="section">
-        <SectionHead kicker="Academics & outreach" title="Learning by doing" />
-        <Stagger className="grid g3">
-          <Item className="card hover">
-            <h3>Courses</h3>
-            <ul className="bullets">{outreach.courses.map(c => <li key={c}>{c}</li>)}</ul>
-          </Item>
-          <Item className="card hover">
-            <h3>Training & internships</h3>
-            <ul className="bullets">{outreach.training.map(c => <li key={c}>{c}</li>)}</ul>
-          </Item>
-          <Item className="card hover">
-            <h3>IEEE OES Student Chapter</h3>
-            <p>{outreach.chapter}</p>
-            <p>{outreach.events}</p>
-          </Item>
-        </Stagger>
       </section>
     </>
   )

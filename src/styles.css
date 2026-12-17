@@ -443,10 +443,11 @@
 .coai .marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .coai .marquee-track { display: flex; gap: 16px; width: max-content; animation: coai-marquee 40s linear infinite; }
 .coai .marquee:hover .marquee-track { animation-play-state: paused; }
-.coai .partner { flex: 0 0 auto; width: 220px; padding: 18px 20px; }
+.coai .partner { flex: 0 0 auto; width: 220px; padding: 20px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.coai .partner-mono { display: grid; place-items: center; width: 64px; height: 64px; margin-bottom: 12px; border-radius: 50%; background: var(--tint); color: var(--navy); font-family: var(--display); font-weight: 600; font-size: 15px; }
 .coai .partner b { display: block; color: var(--navy); font-size: 18px; }
 .coai .partner small { display: block; font-size: 12.5px; line-height: 1.4; margin-top: 4px; }
-.coai .partner img { height: 40px; width: auto; margin-bottom: 8px; }
+.coai .partner img { height: 64px; max-width: 160px; width: auto; object-fit: contain; margin-bottom: 12px; }
 @keyframes coai-marquee { to { transform: translateX(calc(-50% - 8px)); } }
 
 /* Gallery */
