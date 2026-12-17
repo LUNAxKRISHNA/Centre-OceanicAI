@@ -27,7 +27,7 @@ A single, compact page for the Centre for Oceanic AI that sits **inside the CVV 
 - White, airy, flat; minimal shadows; generous whitespace.
 - Pills: fully rounded, white with light border; active = gold fill.
 - Cards: light border or tint background, small radius.
-- Hero: refined deep ocean — navy → deep teal gradient, faint contour lines + sonar rings with slow gold/teal pings, centred title with gold rule (no waves, no stats).
+- Hero: full-bleed, centred text on deep blue with soft CSS light rays and drifting particles: eyebrow, title, gold rule, tagline. No logo, no video.
 - Icons: Lucide line icons via `react-icons/lu` — no emoji.
 - About: centred layout; stats as navy numbers with gold underline on white (no background); Vision as one large centred quote (no box); Mission as a 4-column row with teal top rules (2 cols tablet, 1 col phone).
 - Mobile: pills scroll horizontally; cards stack to one column.
@@ -64,14 +64,17 @@ _(5.3 content now lives inside the Research & Projects pill, shown first.)_
 - Competitions: NIOT SAVe 2.0 2027 (top 35 nationally), SAUVC 2026 edition selection. Mentor: Dr. Anupama Jims.
 
 ### 5.4 Publications & Awards
-- 2 papers (Int. J. Climatology 2026; Czech Polar Reports 16(1) 2026) with one-line findings (cold days warmed 5.14 °C vs warm days 1.22 °C, 1979–2025; Atlantic cod moving into Kongsfjorden).
+- Order: patent first (prominent hero card) → research papers → milestones (illustrated path).
 - Patent: Indian Patent No. 574041 — AI-enabled zooplankton counting & classifying device.
+- 3 papers with DOI links: Int. J. Climatology 46(16) 2026 (10.1002/joc.70643); Czech Polar Reports 16(1) 2026 (10.5817/CPR2026-1-3); Czech Polar Reports 13(2) 2024 (10.5817/CPR2023-2-15).
 - Awards list: OCEANAI 2026 Best Oral Presentation · NIOT SAVe 2.0 shortlist · SAUVC 2026 · GENESIS EIR-3 expert evaluation · ESTIC 2026 · IEEE OES chapter / ANRF collaborator.
 
 ### 5.5 People
 - **Dr. Anupama Jims** — Head of Centre; Asst. Professor, CVV IST; Indian Arctic Expedition member; PI of Arctic project; inventor of zooplankton device.
 - **Dr. M. Syed Marjuk** — Senior Research Fellow; marine biologist (remote sensing, plankton, AI); PhD Bharathidasan University (ISRO-SAC funded).
 - Photo + 3–4 line bio each.
+- Head & fellow cards: editorial split — tall portrait left, gold rule, name in large Outfit, Resume (PDF in `public/resumes/`) + LinkedIn buttons. Every person incl. students may have a LinkedIn link.
+- Order: Head (featured, large photo) → Research fellows → Student teams (stacked, full width): **Chinmaya AUV** (12 members, lead Krishna K), then **Chinmaya ASV** (member names/roles/photos to be added by owner).
 
 ### 5.6 Collaborations & Outreach
 - Partner grid (9): NCPOR · ZSI · NPOL · NIO · NIOT · ANRF · IEEE OES · JAIN University · Shree Govindram Seksaria Charity Trust.
@@ -99,7 +102,7 @@ Library: **Framer Motion** + plain CSS. Calm, oceanic, never flashy.
 
 | Area | Animation |
 |---|---|
-| Hero | Slow sonar pings (CSS); headline and gold rule fade + rise on load |
+| Hero | Rays sway; particles drift; text fades + rises |
 | Pills | Gold active highlight slides between pills (shared layout) |
 | Panel switch | Fade out → fade in + ~12px rise, ~250ms |
 | Stats | Count up from 0 when scrolled into view |

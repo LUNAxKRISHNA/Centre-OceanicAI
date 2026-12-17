@@ -12,7 +12,7 @@ export const about = {
   stats: [
     { value: 1, suffix: '', label: 'Granted Indian patent', icon: 'patent' },
     { value: 4, suffix: '', label: 'AI platforms', icon: 'cpu' },
-    { value: 3, suffix: '', label: 'In-house ocean vehicles', icon: 'ship' },
+    { value: 3, suffix: '', label: 'In-house ocean vehicles' },
     { value: 6, suffix: '+', label: 'Ongoing research projects', icon: 'flask' },
     { value: 2, suffix: '+', label: 'Funded projects', icon: 'award' },
     { value: 35, suffix: '+', label: 'Events, talks & workshops', icon: 'calendar' },
@@ -119,34 +119,82 @@ export const competitions = [
 export const publications = {
   papers: [
     {
-      cite: 'Jims, A., Marjuk, M. S. & Philip, F. M. (2026). Narrowing of the daily temperature distribution biases threshold day estimates in the High Arctic.',
-      venue: 'International Journal of Climatology (RMetS, Wiley)',
+      year: 2026,
+      title: 'Narrowing of the Daily Temperature Distribution Biases Threshold Day Estimates in the High Arctic: Evidence From Five Svalbard Stations, 1979 to 2025',
+      authors: 'Jims, A., Marjuk, M. S. & Philip, F. M.',
+      venue: 'International Journal of Climatology, 46(16)',
+      doi: '10.1002/joc.70643',
       finding: 'In Svalbard the coldest days warmed 5.14 °C over 1979–2025 versus 1.22 °C for the warmest, so simple estimates can overstate thaw days by up to six weeks a year.',
     },
     {
-      cite: 'An AI-based Atlantic cod detection in an Arctic fjord (2026). Multi-institution study led by JAIN University with NCPOR.',
+      year: 2026,
+      title: 'An AI-based Atlantic cod detection in an Arctic fjord: Linking Atlantic water intrusions to the cod (Gadus morhua) incursions',
+      authors: 'Prabhullachandran, L. D., Philip, F. M., Thresyamma, D. D., Jims, A., Edappazham, G., Marjuk, M. S. & Raj, A.',
       venue: 'Czech Polar Reports, 16(1), 21–41',
+      doi: '10.5817/CPR2026-1-3',
       finding: 'An AI camera system showed Atlantic cod moving into Kongsfjorden as warm Atlantic water pushed in. Direct evidence of species spreading north.',
     },
+    {
+      year: 2024,
+      title: 'Deep Learning-based marine species detection and classification framework for biomonitoring in the Arctic fjords, Svalbard',
+      authors: 'Philip, F. M., Edappazham, G., Jims, A. & Prabhullachandran, L. D.',
+      venue: 'Czech Polar Reports, 13(2)',
+      doi: '10.5817/CPR2023-2-15',
+      finding: 'A deep learning framework that detects and classifies marine species in Arctic fjord imagery for automated biomonitoring.',
+    },
   ],
-  patent: { no: 'Indian Patent No. 574041', title: 'AI-enabled zooplankton counting and classifying device' },
+  patent: {
+    no: 'Indian Patent No. 574041',
+    title: 'AI-enabled zooplankton counting and classifying device',
+    text: 'Images, counts and classifies zooplankton automatically, replacing hours of manual microscope work.',
+    number: '574041',
+    facts: [
+      { label: 'Status', value: 'Granted' },
+      { label: 'Filed', value: '2024' },
+      { label: 'Inventor', value: 'Dr. Anupama Jims' },
+    ],
+    features: ['Automated imaging', 'AI counting', 'Species classification'],
+  },
   awards: [
-    { title: 'Best Oral Presentation, OCEANAI 2026', text: 'Sathyabama Institute, Chennai, with INCOIS, sponsored by the Deep Ocean Mission.' },
+    { title: 'Best Oral Presentation, OCEANAI 2026', text: 'Sathyabama Institute, Chennai, with INCOIS, sponsored by the Deep Ocean Mission.', icon: 'award' },
     { title: 'NIOT SAVe 2.0 (2027) shortlist', text: 'Dhruva and Pragna among 35 teams nationwide.' },
-    { title: 'SAUVC 2026', text: 'Selected for the 2026 edition of the Singapore AUV Challenge.' },
-    { title: 'GENESIS EIR-3', text: 'Proposal selected for expert evaluation, Maker Village, Kochi.' },
-    { title: 'ESTIC 2026', text: 'Bharat Mandapam, New Delhi.' },
-    { title: 'IEEE OES & ANRF', text: 'IEEE OES chapter and ANRF collaborator.' },
+    { title: 'SAUVC 2026', text: 'Selected for the 2026 edition of the Singapore AUV Challenge.', icon: 'trophy' },
+    { title: 'GENESIS EIR-3', text: 'Proposal selected for expert evaluation, Maker Village, Kochi.', icon: 'rocket' },
+    { title: 'ESTIC 2026', text: 'Bharat Mandapam, New Delhi.', icon: 'building' },
+    { title: 'IEEE OES & ANRF', text: 'IEEE OES chapter and ANRF collaborator.', icon: 'users' },
   ],
 }
+
+// Student teams — members filled in by the owner. Each member: { name, role, lead?, linkedin? } — linkedin is the full profile URL.
+// Photos (optional): public/images/teams/<team id>/<member slug>.jpg
+export const teams = [
+  { id: 'chinmaya-auv', name: 'Chinmaya AUV', kind: 'Autonomous Underwater Vehicle team', blurb: '', members: [
+    { name: 'Krishna K', role: 'B.Tech CSE · 4th yr', lead: true },
+    { name: 'Daewik Prasheen', role: 'B.Tech AIML · 3rd yr' },
+    { name: 'Titus M Sunil', role: 'B.Tech AIML · 3rd yr' },
+    { name: 'Niranjana Uday', role: 'B.Tech AIML · 3rd yr' },
+    { name: 'Anjana Prakash', role: 'B.Tech CSE · 3rd yr' },
+    { name: 'Gokul B', role: 'B.Tech AIML · 2nd yr' },
+    { name: 'Sandra S Kumar', role: 'B.Tech AIML · 2nd yr' },
+    { name: 'Gouri Nandha A', role: 'B.Tech CSE · 2nd yr' },
+    { name: 'Keerthana R', role: 'B.Tech CSE (DS) · 2nd yr' },
+    { name: 'Krishnapriya P', role: 'B.Tech ECE · 2nd yr' },
+    { name: 'Navya Prajith', role: 'B.Tech CSE · 2nd yr' },
+    { name: 'Malavika S Menon', role: 'B.Tech AIML · 2nd yr' },
+  ] },
+  { id: 'chinmaya-asv', name: 'Chinmaya ASV', kind: 'Autonomous Surface Vehicle team', blurb: '', members: [] },
+]
 
 export const people = [
   {
     id: 'anupama-jims', name: 'Dr. Anupama Jims', role: 'Head, Centre for Oceanic AI',
+    // resume: PDF in public/resumes/ · linkedin: full profile URL (empty = button hidden)
+    resume: 'resumes/anupama-jims.pdf', linkedin: 'https://www.linkedin.com/in/anupamajims/',
     bio: 'Assistant Professor at CVV Institute of Science and Technology and member of the Indian Arctic Expedition team selected by NCPOR. PI of the Centre’s Arctic project, inventor of its AI zooplankton device, and mentor to the student vehicle teams.',
   },
   {
     id: 'syed-marjuk', name: 'Dr. M. Syed Marjuk', role: 'Senior Research Fellow',
+    resume: 'resumes/syed-marjuk.pdf', linkedin: 'https://www.linkedin.com/in/syedmarjuk/',
     bio: 'Marine biologist working across satellite remote sensing, plankton ecology and AI. PhD from Bharathidasan University (ISRO-SAC funded). Works on copepods, fisheries forecasting and Arctic studies. Winner of the OCEANAI 2026 Best Oral Presentation Award.',
   },
 ]

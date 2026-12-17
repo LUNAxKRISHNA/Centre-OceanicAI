@@ -2,9 +2,9 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   about, research, projects, vehicles, competitions, publications,
-  people, partners, outreach, news, joinUs, contact,
+  people, teams, partners, outreach, news, joinUs, contact,
 } from '../data/content'
-import { Reveal, Stagger, Item, Counter, Img, anyExt, SectionHead } from './ui'
+import { Reveal, Stagger, Item, Counter, Img, anyExt, asset, SectionHead } from './ui'
 import { Icon } from './icons'
 
 /* ---------------- About ---------------- */
@@ -241,7 +241,6 @@ export function ResearchProjects() {
         <Stagger className="grid g3">
           {research.themes.map(t => (
             <Item key={t.title} className="card hover">
-              <span className="icon"><Icon name={t.icon} /></span>
               <h3>{t.title}</h3>
               <p>{t.text}</p>
             </Item>
@@ -279,34 +278,58 @@ export function Publications() {
   return (
     <>
       <section className="section">
-        <SectionHead kicker="Selected publications" title="Recent research" />
-        <Stagger className="grid g2">
-          {publications.papers.map(p => (
-            <Item key={p.venue} className="card hover paper">
-              <p style={{ marginTop: 0, color: 'var(--ink)' }}>{p.cite}</p>
-              <div className="venue">{p.venue}</div>
-              <p className="finding">{p.finding}</p>
-            </Item>
-          ))}
-        </Stagger>
-        <Reveal className="card patent" style={{ marginTop: 20 }}>
-          <div className="seal" aria-hidden="true"><Icon name="patent" /></div>
-          <div>
-            <div className="kicker" style={{ color: 'var(--gold)' }}>Granted patent</div>
-            <h3>{publications.patent.no}</h3>
-            <p style={{ marginTop: 4 }}>{publications.patent.title}</p>
+        <SectionHead kicker="Intellectual property" title="Granted patent" />
+        <Reveal className="pt-cert">
+          <div className="pt-badge">
+            <div className="pt-seal" aria-hidden="true"><Icon name="patent" /></div>
+            <div className="pt-label">Indian Patent No.</div>
+            <div className="pt-number">{publications.patent.number}</div>
+            <div className="pt-stamp">Granted</div>
+          </div>
+          <div className="pt-body">
+            <div className="kicker" style={{ color: 'var(--gold)' }}>Government of India · Patent Office</div>
+            <h3>{publications.patent.title}</h3>
+            <p>{publications.patent.text}</p>
+            <ul className="pt-features">
+              {publications.patent.features.map(f => <li key={f}>{f}</li>)}
+            </ul>
+            <dl className="pt-facts">
+              {publications.patent.facts.map(f => (
+                <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>
+              ))}
+            </dl>
           </div>
         </Reveal>
       </section>
 
       <section className="section">
-        <SectionHead kicker="Awards & recognition" title="Milestones" />
+        <SectionHead kicker="Peer-reviewed publications" title="Research papers" />
         <Stagger className="grid g3">
-          {publications.awards.map(a => (
-            <Item key={a.title} className="card hover">
-              <span className="tag gold">Award</span>
-              <h3 style={{ marginTop: 10 }}>{a.title}</h3>
-              <p>{a.text}</p>
+          {publications.papers.map(p => (
+            <Item key={p.doi} className="card hover paper">
+              <span className="tag">{p.year}</span>
+              <h3 className="paper-title">{p.title}</h3>
+              <p className="authors">{p.authors}</p>
+              <div className="venue">{p.venue}</div>
+              <p className="finding">{p.finding}</p>
+              <a className="doi" href={`https://doi.org/${p.doi}`} target="_blank" rel="noopener noreferrer">
+                DOI: {p.doi}
+              </a>
+            </Item>
+          ))}
+        </Stagger>
+      </section>
+
+      <section className="section">
+        <SectionHead kicker="Awards & recognition" title="Milestones" />
+        <Stagger className="milestones">
+          {publications.awards.map((a, i) => (
+            <Item key={a.title} className={`ms-item ${i % 2 ? 'ms-right' : 'ms-left'}`}>
+              <div className="ms-medal" aria-hidden="true"><Icon name={a.icon} /></div>
+              <div className="ms-body">
+                <h3>{a.title}</h3>
+                <p>{a.text}</p>
+              </div>
             </Item>
           ))}
         </Stagger>
@@ -316,23 +339,101 @@ export function Publications() {
 }
 
 /* ---------------- People ---------------- */
-export function People() {
+const initials = n => n.replace(/^Dr\.?\s*/, '').split(/\s+/).filter(w => /^[A-Z]/.test(w)).slice(0, 2).map(w => w[0]).join('')
+const slugify = n => n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+
+function TeamCard({ t }) {
   return (
-    <section className="section">
-      <SectionHead kicker="People" title="Our team" />
-      <Stagger className="grid g2">
-        {people.map(p => (
-          <Item key={p.id} className="card hover person">
-            <Img className="avatar" srcs={anyExt(`images/people/${p.id}`)} alt={p.name} label="Photo" />
-            <div>
-              <h3>{p.name}</h3>
-              <div className="role">{p.role}</div>
-              <p>{p.bio}</p>
-            </div>
-          </Item>
-        ))}
-      </Stagger>
-    </section>
+    <Item className="card team" hover={false}>
+      <div className="team-head">
+        <div>
+          <h3>{t.name}</h3>
+          <div className="role">{t.kind}</div>
+        </div>
+        {t.members.length > 0 && <span className="tag">{t.members.length} members</span>}
+      </div>
+      {t.blurb && <p>{t.blurb}</p>}
+      {t.members.length ? (
+        <ul className="team-members">
+          {t.members.map(m => (
+            <li key={m.name} className={m.lead ? 'is-lead' : undefined}>
+              <Img className="member-avatar" srcs={anyExt(`images/teams/${t.id}/${slugify(m.name)}`)} alt={m.name} label={initials(m.name)} />
+              <b>{m.name}</b>
+              {m.linkedin && (
+                <a className="member-linkedin" href={m.linkedin} target="_blank" rel="noreferrer" aria-label={`${m.name} on LinkedIn`}>
+                  <Icon name="linkedin" />
+                </a>
+              )}
+              {m.lead && <span className="tag gold">Team Lead</span>}
+              {m.role && <small>{m.role}</small>}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="team-empty">Team members will be listed here soon.</p>
+      )}
+    </Item>
+  )
+}
+
+function ProfileLinks({ p }) {
+  return (
+    <div className="profile-links">
+      {p.resume && (
+        <a className="btn-resume" href={asset(p.resume)} target="_blank" rel="noreferrer">
+          <Icon name="resume" /> Resume
+        </a>
+      )}
+      {p.linkedin && (
+        <a className="btn-linkedin" href={p.linkedin} target="_blank" rel="noreferrer" aria-label={`${p.name} on LinkedIn`}>
+          <Icon name="linkedin" /> LinkedIn
+        </a>
+      )}
+    </div>
+  )
+}
+
+function Profile({ p, size }) {
+  return (
+    <article className={`profile profile-${size}`}>
+      <Img className="profile-photo" srcs={[...anyExt(`images/people/${p.id}-portrait`), ...anyExt(`images/people/${p.id}`)]} alt={p.name} label="Photo" />
+      <div className="profile-body">
+        <h3 className="profile-name">{p.name}</h3>
+        <div className="role">{p.role}</div>
+        <p className="profile-bio">{p.bio}</p>
+        <ProfileLinks p={p} />
+      </div>
+    </article>
+  )
+}
+
+export function People() {
+  const [head, ...fellows] = people
+  return (
+    <>
+      <section className="section">
+        <SectionHead kicker="People" title="Our team" />
+        <Reveal><Profile p={head} size="lg" /></Reveal>
+      </section>
+
+      <section className="section">
+        <Reveal><div className="kicker">Research fellows</div></Reveal>
+        <Stagger className="fellows">
+          {fellows.map(p => (
+            <Item key={p.id} hover={false}><Profile p={p} size="sm" /></Item>
+          ))}
+        </Stagger>
+      </section>
+
+      <section className="section">
+        <SectionHead kicker="Student teams" title="Building the Centre's vehicles">
+          Student teams mentored by Dr. Anupama Jims.
+        </SectionHead>
+        <Stagger className="teams">
+          {teams.map(t => <TeamCard key={t.id} t={t} />)}
+        </Stagger>
+      </section>
+    </>
   )
 }
 
